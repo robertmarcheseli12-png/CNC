@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CNC & Life Kanban — Sistema de Gestão Pessoal Orientado a Objetivos</title>
+  <meta name="description" content="Kanban pessoal de alta performance para técnicos de manutenção elétrica CNC. Gerencie trabalho, estudos SENAI, academia e seu projeto de IA.">
+  
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Chart.js CDN para Painel de Estatísticas -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Estilos Principais -->
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="dark-theme">
+
+  <!-- ==================== TELA DE AUTENTICAÇÃO (LOGIN / REGISTRO) ==================== -->
+  <div id="auth-container" class="auth-screen">
+    <div class="auth-card glass-panel">
+      <div class="auth-header">
+        <div class="logo-badge">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <h1>CNC & Life Kanban</h1>
+        <p class="subtitle">Gestão Pessoal & Projeto IA de Manutenção CNC</p>
+      </div>
+
+      <div id="auth-alert" class="alert alert-error hidden"></div>
+
+      <!-- Formulário de Login -->
+      <form id="login-form" class="auth-form">
+        <div class="form-group">
+          <label for="login-email">E-mail</label>
+          <input type="email" id="login-email" required placeholder="tecnico@cnc.com" value="tecnico@cnc.com">
+        </div>
+        <div class="form-group">
+          <label for="login-password">Senha</label>
+          <input type="password" id="login-password" required placeholder="••••••••" value="cnc123">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">
+          <span>Entrar no Sistema</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+        <p class="auth-switch">Ainda não tem conta? <a href="#" id="show-register-btn">Cadastre-se</a></p>
+      </form>
+
+      <!-- Formulário de Registro -->
+      <form id="register-form" class="auth-form hidden">
+        <div class="form-group">
+          <label for="reg-name">Nome Completo</label>
+          <input type="text" id="reg-name" placeholder="Ex: Carlos - Técnico CNC">
+        </div>
+        <div class="form-group">
+          <label for="reg-email">E-mail</label>
+          <input type="email" id="reg-email" placeholder="seu@email.com">
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Senha</label>
+          <input type="password" id="reg-password" placeholder="Mínimo 6 caracteres">
+        </div>
+        <button type="submit" class="btn btn-accent btn-block">
+          <span>Criar Minha Conta</span>
+        </button>
+        <p class="auth-switch">Já possui uma conta? <a href="#" id="show-login-btn">Fazer Login</a></p>
+      </form>
+
+      <div class="auth-demo-hint">
+        <span class="badge-demo">Dica Demo</span> Conta padrão pronta: <code>tecnico@cnc.com</code> / <code>cnc123</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APLICAÇÃO PRINCIPAL (APP LAYOUT) ==================== -->
+  <div id="app-container" class="app-layout hidden">
+
+    <!-- BARRA SUPERIOR (HEADER) -->
+    <header class="app-header glass-header">
+      <div class="header-left">
+        <button id="toggle-sidebar-btn" class="btn-icon" aria-label="Abrir Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="brand">
+          <span class="brand-icon">⚡</span>
+          <span class="brand-name">CNC Goal Kanban</span>
+        </div>
+      </div>
+
+      <!-- Seletor de Quadro / Busca -->
+      <div class="header-center">
+        <div class="board-selector-wrapper">
+          <label for="active-board-select" class="sr-only">Selecione o Quadro</label>
+          <select id="active-board-select" class="custom-select">
+            <!-- Preenchido via JS -->
+          </select>
+        </div>
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="kanban-search-input" placeholder="Buscar tarefas, alarmes CNC, matérias...">
+        </div>
+      </div>
+
+      <!-- Notificações e Perfil -->
+      <div class="header-right">
+        <!-- Ícone do Cronômetro Ativo (Barra Superior) -->
+        <div id="header-active-timer" class="header-timer-badge hidden" title="Clique para ver o cronômetro">
+          <span class="pulse-dot"></span>
+          <span id="header-timer-clock">00:00:00</span>
+        </div>
+
+        <!-- Notificações Bell Icon -->
+        <div class="notification-wrapper">
+          <button id="notification-bell-btn" class="btn-icon relative" aria-label="Notificações">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span id="notification-count" class="notification-badge hidden">0</span>
+          </button>
+          <div id="notification-dropdown" class="notification-dropdown glass-panel hidden">
+            <div class="dropdown-header">
+              <h3>Notificações & Alertas de Prazo</h3>
+              <button id="clear-notifications-btn" class="btn-text">Marcar Lidas</button>
+            </div>
+            <ul id="notification-list" class="notification-list">
+              <!-- Lista de notificações -->
+            </ul>
+          </div>
+        </div>
+
+        <!-- Perfil do Usuário -->
+        <div class="user-menu">
+          <span id="user-display-name" class="user-name">Técnico CNC</span>
+          <button id="logout-btn" class="btn-icon danger-hover" title="Sair do Sistema">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTAINER PRINCIPAL COM MENU LATERAL E NAVEGAÇÃO -->
+    <div class="main-wrapper">
+      
+      <!-- MENU LATERAL (SIDEBAR) -->
+      <aside id="app-sidebar" class="app-sidebar glass-sidebar">
+        <nav class="sidebar-nav">
+          <div class="nav-section-title">VISÕES</div>
+          <button class="nav-item active" data-view="kanban">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+            <span>Quadro Kanban</span>
+          </button>
+          <button class="nav-item" data-view="projects">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span>Projetos & IA</span>
+          </button>
+          <button class="nav-item" data-view="goals">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            <span>Metas Diárias & Semanais</span>
+          </button>
+          <button class="nav-item" data-view="analytics">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Dashboard & Métricas</span>
+          </button>
+
+          <div class="nav-section-title">CATEGORIAS (ÁREAS DE VIDA)</div>
+          <div class="category-filters">
+            <button class="cat-filter-btn active" data-cat="all">
+              <span class="color-dot cat-all"></span> Todas as Áreas
+            </button>
+            <button class="cat-filter-btn" data-cat="Projeto IA CNC">
+              <span class="color-dot cat-ia"></span> Projeto IA CNC
+            </button>
+            <button class="cat-filter-btn" data-cat="Trabalho">
+              <span class="color-dot cat-trabalho"></span> Trabalho CNC
+            </button>
+            <button class="cat-filter-btn" data-cat="Estudos">
+              <span class="color-dot cat-estudos"></span> Estudos SENAI
+            </button>
+            <button class="cat-filter-btn" data-cat="Academia">
+              <span class="color-dot cat-academia"></span> Academia
+            </button>
+            <button class="cat-filter-btn" data-cat="Pessoal">
+              <span class="color-dot cat-pessoal"></span> Pessoal
+            </button>
+          </div>
+
+          <div class="nav-section-title">ROTINA DIÁRIA FIXA</div>
+          <div class="routine-summary-box">
+            <div class="routine-step"><span class="time">04:00</span> <span>Acorda / Ônibus</span></div>
+            <div class="routine-step"><span class="time">07:00</span> <span>Manutenção CNC</span></div>
+            <div class="routine-step"><span class="time">14:37</span> <span>Saída / Musculação</span></div>
+            <div class="routine-step"><span class="time">19:00</span> <span>Aulas SENAI</span></div>
+          </div>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button id="open-board-modal-btn" class="btn btn-secondary btn-block btn-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Gerenciar Quadros</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- CONTEÚDO PRINCIPAL (DASHBOARD / KANBAN / METAS) -->
+      <main class="content-area">
+
+        <!-- ================= DESTAQUE DO CRONÔMETRO FLUTUANTE ================= -->
+        <div id="active-timer-widget" class="active-timer-widget glass-panel hidden">
+          <div class="timer-info">
+            <span class="timer-status">⏱️ Cronômetro Ativo:</span>
+            <span id="timer-task-title" class="timer-task-name">Mapear alarmes Fanuc</span>
+          </div>
+          <div class="timer-display" id="timer-clock-display">00:00:00</div>
+          <div class="timer-controls">
+            <button id="timer-pause-btn" class="btn btn-warning btn-sm">Pausar</button>
+            <button id="timer-stop-btn" class="btn btn-success btn-sm">Salvar Tempo Gasto</button>
+          </div>
+        </div>
+
+        <!-- ================= VISÃO 1: QUADRO KANBAN ================= -->
+        <section id="view-kanban" class="view-section active">
+          <!-- Action Bar -->
+          <div class="kanban-action-bar">
+            <div class="filter-group">
+              <select id="priority-filter-select" class="custom-select-sm">
+                <option value="all">Todas as Prioridades</option>
+                <option value="Alta">🚨 Alta Prioridade</option>
+                <option value="Média">⚠️ Média Prioridade</option>
+                <option value="Baixa">🟢 Baixa Prioridade</option>
+              </select>
+              
+              <select id="project-filter-select" class="custom-select-sm">
+                <option value="all">Todos os Projetos</option>
+                <!-- Preenchido via JS -->
+              </select>
+            </div>
+
+            <button id="new-task-btn" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Nova Tarefa</span>
+            </button>
+          </div>
+
+          <!-- Colunas Kanban -->
+          <div class="kanban-board-container">
+            
+            <!-- Coluna 1: Backlog -->
+            <div class="kanban-column" data-column="Backlog">
+              <div class="column-header">
+                <span class="column-title">
+                  <span class="column-icon">📥</span> Backlog
+                </span>
+                <span class="task-count-badge" id="count-Backlog">0</span>
+              </div>
+              <div class="task-list" id="col-Backlog">
+                <!-- Cards de tarefas -->
+              </div>
+            </div>
+
+            <!-- Coluna 2: Hoje -->
+            <div class="kanban-column column-highlight-today" data-column="Hoje">
+              <div class="column-header">
+                <span class="column-title">
+                  <span class="column-icon">🔥</span> Hoje
+                </span>
+                <span class="task-count-badge" id="count-Hoje">0</span>
+              </div>
+              <div class="task-list" id="col-Hoje">
+                <!-- Cards de tarefas -->
+              </div>
+            </div>
+
+            <!-- Coluna 3: Em andamento -->
+            <div class="kanban-column" data-column="Em andamento">
+              <div class="column-header">
+                <span class="column-title">
+                  <span class="column-icon">⚙️</span> Em Andamento
+                </span>
+                <span class="task-count-badge" id="count-Em andamento">0</span>
+              </div>
+              <div class="task-list" id="col-Em andamento">
+                <!-- Cards de tarefas -->
+              </div>
+            </div>
+
+            <!-- Coluna 4: Aguardando -->
+            <div class="kanban-column" data-column="Aguardando">
+              <div class="column-header">
+                <span class="column-title">
+                  <span class="column-icon">⏳</span> Aguardando
+                </span>
+                <span class="task-count-badge" id="count-Aguardando">0</span>
+              </div>
+              <div class="task-list" id="col-Aguardando">
+                <!-- Cards de tarefas -->
+              </div>
+            </div>
+
+            <!-- Coluna 5: Concluído -->
+            <div class="kanban-column" data-column="Concluído">
+              <div class="column-header">
+                <span class="column-title">
+                  <span class="column-icon">✅</span> Concluído
+                </span>
+                <span class="task-count-badge" id="count-Concluído">0</span>
+              </div>
+              <div class="task-list" id="col-Concluído">
+                <!-- Cards de tarefas -->
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ================= VISÃO 2: PROJETOS ================= -->
+        <section id="view-projects" class="view-section hidden">
+          <div class="section-header">
+            <h2>Projetos & Agrupadores</h2>
+            <button id="new-project-btn" class="btn btn-accent">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Novo Projeto</span>
+            </button>
+          </div>
+          <div id="projects-grid" class="projects-grid">
+            <!-- Cards de projetos preenchidos via JS -->
+          </div>
+        </section>
+
+        <!-- ================= VISÃO 3: METAS DIÁRIAS & SEMANAIS ================= -->
+        <section id="view-goals" class="view-section hidden">
+          <div class="section-header">
+            <h2>Metas de Tempo por Categoria (Diárias & Semanais)</h2>
+            <button id="new-goal-btn" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Nova Meta</span>
+            </button>
+          </div>
+          <div id="goals-grid" class="goals-grid">
+            <!-- Grid de metas com progresso calculado automaticamente -->
+          </div>
+        </section>
+
+        <!-- ================= VISÃO 4: DASHBOARD & MÉTRICAS ================= -->
+        <section id="view-analytics" class="view-section hidden">
+          <div class="section-header">
+            <h2>Painel Analítico de Desempenho & Tempo Gasto</h2>
+            <button id="refresh-analytics-btn" class="btn btn-icon-text">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              <span>Atualizar Métricas</span>
+            </button>
+          </div>
+
+          <!-- Cards de Resumo Rápido -->
+          <div class="metrics-cards-row">
+            <div class="metric-card glass-panel">
+              <div class="metric-label">Tempo Total Registrado</div>
+              <div id="metric-total-time" class="metric-value">0h 0m</div>
+              <div class="metric-sub">Nas 5 áreas de vida</div>
+            </div>
+            <div class="metric-card glass-panel">
+              <div class="metric-label">Foco IA CNC (Semana)</div>
+              <div id="metric-ia-time" class="metric-value text-cyan">0h 0m</div>
+              <div class="metric-sub">Horas dedicação no projeto de IA</div>
+            </div>
+            <div class="metric-card glass-panel">
+              <div class="metric-label">Tarefas Concluídas no Prazo</div>
+              <div id="metric-on-time" class="metric-value text-green">0</div>
+              <div class="metric-sub">Alta pontualidade</div>
+            </div>
+            <div class="metric-card glass-panel">
+              <div class="metric-label">Tarefas Fora do Prazo</div>
+              <div id="metric-overdue" class="metric-value text-red">0</div>
+              <div class="metric-sub">Atenção requerida</div>
+            </div>
+          </div>
+
+          <!-- Gráficos do Dashboard -->
+          <div class="charts-grid">
+            <div class="chart-card glass-panel">
+              <h3>Tempo Gasto por Categoria (Horas)</h3>
+              <div class="chart-container">
+                <canvas id="chart-time-category"></canvas>
+              </div>
+            </div>
+
+            <div class="chart-card glass-panel">
+              <h3>Pontualidade: Concluídas vs. Atrasadas</h3>
+              <div class="chart-container">
+                <canvas id="chart-deadlines"></canvas>
+              </div>
+            </div>
+
+            <div class="chart-card glass-panel">
+              <h3>Distribuição de Tarefas por Coluna</h3>
+              <div class="chart-container">
+                <canvas id="chart-columns"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DE TAREFA (CRIAR / EDITAR) ==================== -->
+  <div id="task-modal" class="modal-overlay hidden">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <h3 id="task-modal-title">Nova Tarefa</h3>
+        <button class="close-modal-btn" data-modal="task-modal">&times;</button>
+      </div>
+      <form id="task-form">
+        <input type="hidden" id="task-id">
+        
+        <div class="form-group">
+          <label for="task-title">Título da Tarefa *</label>
+          <input type="text" id="task-title" required placeholder="Ex: Diagnosticar alarme SV0401 no Eixo X da CNC">
+        </div>
+
+        <div class="form-group">
+          <label for="task-description">Descrição & Notas Técnicas</label>
+          <textarea id="task-description" rows="3" placeholder="Instruções, códigos de erro, manuais técnicos ou lembretes..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-category">Categoria (Área) *</label>
+            <select id="task-category" class="custom-select" required>
+              <option value="Projeto IA CNC">🤖 Projeto IA CNC</option>
+              <option value="Trabalho">⚡ Trabalho CNC</option>
+              <option value="Estudos">📚 Estudos SENAI</option>
+              <option value="Academia">🏋️ Academia</option>
+              <option value="Pessoal">👤 Pessoal</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="task-priority">Prioridade *</label>
+            <select id="task-priority" class="custom-select" required>
+              <option value="Alta">🔴 Alta</option>
+              <option value="Média" selected>🟡 Média</option>
+              <option value="Baixa">🟢 Baixa</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-status">Coluna / Status *</label>
+            <select id="task-status" class="custom-select" required>
+              <option value="Backlog">📥 Backlog</option>
+              <option value="Hoje">🔥 Hoje</option>
+              <option value="Em andamento">⚙️ Em andamento</option>
+              <option value="Aguardando">⏳ Aguardando</option>
+              <option value="Concluído">✅ Concluído</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="task-deadline">Data Limite (Deadline)</label>
+            <input type="date" id="task-deadline" class="custom-input">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-project">Projeto Vinculado</label>
+            <select id="task-project" class="custom-select">
+              <option value="">(Nenhum projeto)</option>
+              <!-- Preenchido via JS -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="task-estimated">Estimativa (Horas)</label>
+            <input type="number" id="task-estimated" step="0.5" min="0" placeholder="Ex: 2.5">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="task-spent">Tempo Gasto Lançado (Minutos)</label>
+          <input type="number" id="task-spent" min="0" placeholder="Ex: 90 para 1h 30m">
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="delete-task-btn" class="btn btn-danger hidden">Excluir Tarefa</button>
+          <div class="footer-right">
+            <button type="button" class="btn btn-text close-modal-btn" data-modal="task-modal">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Salvar Tarefa</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DE LANÇAMENTO MANUAL DE TEMPO ==================== -->
+  <div id="manual-time-modal" class="modal-overlay hidden">
+    <div class="modal-card modal-sm glass-panel">
+      <div class="modal-header">
+        <h3>Lançar Tempo Gasto</h3>
+        <button class="close-modal-btn" data-modal="manual-time-modal">&times;</button>
+      </div>
+      <form id="manual-time-form">
+        <input type="hidden" id="time-task-id">
+        <p class="modal-subtext" id="time-task-name">Nome da Tarefa</p>
+        <div class="form-group">
+          <label for="add-minutes-input">Minutos a Adicionar</label>
+          <input type="number" id="add-minutes-input" required min="1" placeholder="Ex: 45">
+        </div>
+        <div class="quick-minutes-buttons">
+          <button type="button" class="btn btn-secondary btn-sm quick-add" data-min="15">+15m</button>
+          <button type="button" class="btn btn-secondary btn-sm quick-add" data-min="30">+30m</button>
+          <button type="button" class="btn btn-secondary btn-sm quick-add" data-min="60">+1h</button>
+          <button type="button" class="btn btn-secondary btn-sm quick-add" data-min="90">+1h 30m</button>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-text close-modal-btn" data-modal="manual-time-modal">Cancelar</button>
+          <button type="submit" class="btn btn-success">Adicionar Tempo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DE PROJETO ==================== -->
+  <div id="project-modal" class="modal-overlay hidden">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <h3>Novo Agrupador de Projeto</h3>
+        <button class="close-modal-btn" data-modal="project-modal">&times;</button>
+      </div>
+      <form id="project-form">
+        <div class="form-group">
+          <label for="proj-title">Nome do Projeto *</label>
+          <input type="text" id="proj-title" required placeholder="Ex: Prototipar Chatbot de Alarmes Fanuc">
+        </div>
+        <div class="form-group">
+          <label for="proj-category">Categoria Pertencente</label>
+          <select id="proj-category" class="custom-select" required>
+            <option value="Projeto IA CNC">🤖 Projeto IA CNC</option>
+            <option value="Trabalho">⚡ Trabalho CNC</option>
+            <option value="Estudos">📚 Estudos SENAI</option>
+            <option value="Academia">🏋️ Academia</option>
+            <option value="Pessoal">👤 Pessoal</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="proj-desc">Descrição do Projeto</label>
+          <textarea id="proj-desc" rows="3" placeholder="Objetivo geral, prazos e entregáveis do agrupador..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-text close-modal-btn" data-modal="project-modal">Cancelar</button>
+          <button type="submit" class="btn btn-accent">Criar Projeto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DE METAS ==================== -->
+  <div id="goal-modal" class="modal-overlay hidden">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <h3>Definir Meta de Categoria</h3>
+        <button class="close-modal-btn" data-modal="goal-modal">&times;</button>
+      </div>
+      <form id="goal-form">
+        <div class="form-group">
+          <label for="goal-category">Categoria *</label>
+          <select id="goal-category" class="custom-select" required>
+            <option value="Projeto IA CNC">🤖 Projeto IA CNC</option>
+            <option value="Trabalho">⚡ Trabalho CNC</option>
+            <option value="Estudos">📚 Estudos SENAI</option>
+            <option value="Academia">🏋️ Academia</option>
+            <option value="Pessoal">👤 Pessoal</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="goal-daily">Meta Diária (Horas)</label>
+            <input type="number" id="goal-daily" step="0.5" min="0.5" required placeholder="Ex: 1.5">
+          </div>
+          <div class="form-group">
+            <label for="goal-weekly">Meta Semanal (Horas)</label>
+            <input type="number" id="goal-weekly" step="0.5" min="1" required placeholder="Ex: 8.0">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="goal-desc">Descrição / Motivação</label>
+          <input type="text" id="goal-desc" placeholder="Ex: 8h semanais para construir a IA de CNC">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-text close-modal-btn" data-modal="goal-modal">Cancelar</button>
+          <button type="submit" class="btn btn-secondary">Salvar Meta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts Javascript Modularizados -->
+  <script src="/js/timer.js"></script>
+  <script src="/js/notifications.js"></script>
+  <script src="/js/kanban.js"></script>
+  <script src="/js/goals.js"></script>
+  <script src="/js/analytics.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

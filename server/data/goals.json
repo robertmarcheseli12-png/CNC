@@ -1,0 +1,102 @@
+[
+  {
+    "id": "goal_ia",
+    "userId": "usr_demo_cnc_01",
+    "category": "Projeto IA CNC",
+    "targetHoursDaily": 1.5,
+    "targetHoursWeekly": 8,
+    "description": "Avançar na codificação e base de manuais técnicos CNC",
+    "createdAt": "2026-07-31T23:01:48.949Z",
+    "updatedAt": "2026-07-31T23:01:48.949Z"
+  },
+  {
+    "id": "goal_estudos",
+    "userId": "usr_demo_cnc_01",
+    "category": "Estudos",
+    "targetHoursDaily": 3,
+    "targetHoursWeekly": 15,
+    "description": "Aulas e atividades do SENAI (19h às 22h)",
+    "createdAt": "2026-07-31T23:01:48.950Z",
+    "updatedAt": "2026-07-31T23:01:48.950Z"
+  },
+  {
+    "id": "goal_trabalho",
+    "userId": "usr_demo_cnc_01",
+    "category": "Trabalho",
+    "targetHoursDaily": 7.5,
+    "targetHoursWeekly": 37.5,
+    "description": "Manutenção elétrica no turno industrial",
+    "createdAt": "2026-07-31T23:01:48.951Z",
+    "updatedAt": "2026-07-31T23:01:48.951Z"
+  },
+  {
+    "id": "goal_academia",
+    "userId": "usr_demo_cnc_01",
+    "category": "Academia",
+    "targetHoursDaily": 1.5,
+    "targetHoursWeekly": 7.5,
+    "description": "Treinos de musculação (5x na semana)",
+    "createdAt": "2026-07-31T23:01:48.952Z",
+    "updatedAt": "2026-07-31T23:01:48.952Z"
+  },
+  {
+    "id": "goal_pessoal",
+    "userId": "usr_demo_cnc_01",
+    "category": "Pessoal",
+    "targetHoursDaily": 1,
+    "targetHoursWeekly": 5,
+    "description": "Leitura, organização e descanso",
+    "createdAt": "2026-07-31T23:01:48.955Z",
+    "updatedAt": "2026-07-31T23:01:48.955Z"
+  },
+  {
+    "id": "goal_usr_1785539108439_wopb_1",
+    "userId": "usr_1785539108439_wopb",
+    "category": "Projeto IA CNC",
+    "targetHoursDaily": 1.5,
+    "targetHoursWeekly": 8,
+    "description": "Desenvolver IA de diagnósticos CNC",
+    "createdAt": "2026-07-31T23:05:08.442Z",
+    "updatedAt": "2026-07-31T23:05:08.442Z"
+  },
+  {
+    "id": "goal_usr_1785539108439_wopb_2",
+    "userId": "usr_1785539108439_wopb",
+    "category": "Trabalho",
+    "targetHoursDaily": 7.5,
+    "targetHoursWeekly": 37.5,
+    "description": "Manutenção elétrica industrial",
+    "createdAt": "2026-07-31T23:05:08.443Z",
+    "updatedAt": "2026-07-31T23:05:08.443Z"
+  },
+  {
+    "id": "goal_usr_1785539108439_wopb_3",
+    "userId": "usr_1785539108439_wopb",
+    "category": "Estudos",
+    "targetHoursDaily": 3,
+    "targetHoursWeekly": 15,
+    "description": "Aulas e tarefas SENAI",
+    "createdAt": "2026-07-31T23:05:08.444Z",
+    "updatedAt": "2026-07-31T23:05:08.444Z"
+  },
+  {
+    "id": "goal_usr_1785539108439_wopb_4",
+    "userId": "usr_1785539108439_wopb",
+    "category": "Academia",
+    "targetHoursDaily": 1.5,
+    "targetHoursWeekly": 7.5,
+    "description": "Treino de musculação",
+    "createdAt": "2026-07-31T23:05:08.445Z",
+    "updatedAt": "2026-07-31T23:05:08.445Z"
+  },
+  {
+    "id": "goal_usr_1785539108439_wopb_5",
+    "userId": "usr_1785539108439_wopb",
+    "category": "Pessoal",
+    "targetHoursDaily": 1,
+    "targetHoursWeekly": 5,
+    "description": "Organização e descansos",
+    "createdAt": "2026-07-31T23:05:08.446Z",
+    "updatedAt": "2026-07-31T23:05:08.446Z"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "name": "cnc-kanban-pessoal",
+  "version": "1.0.0",
+  "description": "Sistema Kanban Pessoal Orientado a Objetivos para Técnico de Manutenção CNC",
+  "main": "server/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

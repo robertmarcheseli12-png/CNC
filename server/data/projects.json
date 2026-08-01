@@ -1,0 +1,38 @@
+[
+  {
+    "id": "proj_ia_cnc",
+    "userId": "usr_demo_cnc_01",
+    "title": "Projeto IA CNC",
+    "category": "Projeto IA CNC",
+    "description": "Construção da base de conhecimento, parser de alarmes e protótipo de diagnósticos de máquinas CNC",
+    "createdAt": "2026-07-31T23:01:48.945Z",
+    "updatedAt": "2026-07-31T23:01:48.945Z"
+  },
+  {
+    "id": "proj_trabalho",
+    "userId": "usr_demo_cnc_01",
+    "title": "Preventiva & Corretiva CNC",
+    "category": "Trabalho",
+    "description": "Diagnósticos e manutenção elétrica no chão de fábrica (Fanuc, Siemens, Heidenhain)",
+    "createdAt": "2026-07-31T23:01:48.945Z",
+    "updatedAt": "2026-07-31T23:01:48.946Z"
+  },
+  {
+    "id": "proj_senai",
+    "userId": "usr_demo_cnc_01",
+    "title": "Técnico SENAI",
+    "category": "Estudos",
+    "description": "Módulos de Eletrotécnica, CLP, Comandos Elétricos e Redes Industriais",
+    "createdAt": "2026-07-31T23:01:48.945Z",
+    "updatedAt": "2026-07-31T23:01:48.947Z"
+  },
+  {
+    "id": "proj_academia",
+    "userId": "usr_demo_cnc_01",
+    "title": "Hipertrofia & Rotina",
+    "category": "Academia",
+    "description": "Treino de musculação pós-expediente (15:00 - 16:30)",
+    "createdAt": "2026-07-31T23:01:48.945Z",
+    "updatedAt": "2026-07-31T23:01:48.948Z"
+  }
+]

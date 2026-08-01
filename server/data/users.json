@@ -1,0 +1,20 @@
+[
+  {
+    "id": "usr_demo_cnc_01",
+    "name": "Técnico CNC",
+    "email": "tecnico@cnc.com",
+    "passwordHash": "edb4b4e7a0b59520d3e7016cd2f4d5a2ad6af6e115b768f08e1f46e788d7e48bcedcf6784dad4ab91ceb3e63069cdeb4b9c6b8ab714ff339ffeef036ca11680b",
+    "salt": "0532740cfa52335018e7ae9c2e4e2d0a",
+    "createdAt": "2026-07-31T23:01:48.941Z",
+    "updatedAt": "2026-07-31T23:01:48.942Z"
+  },
+  {
+    "id": "usr_1785539108439_wopb",
+    "name": "robert ferreira santos",
+    "email": "robertsantos500@gmail.com",
+    "passwordHash": "9e4f9e1d9d4a214e4bf1f2ce7807da81e71fed4ecf12d3f734321ce25434419de0a00af039527084c67540f803482d833ff41109d9ab28f6ad6701b581e3f5ca",
+    "salt": "8099df58c7dfa1699557ae98fb1455da",
+    "createdAt": "2026-07-31T23:05:08.439Z",
+    "updatedAt": "2026-07-31T23:05:08.440Z"
+  }
+]

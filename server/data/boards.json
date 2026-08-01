@@ -1,0 +1,29 @@
+[
+  {
+    "id": "board_main_01",
+    "userId": "usr_demo_cnc_01",
+    "title": "Quadro Principal - Rotina & IA CNC",
+    "description": "Gerenciamento integrado da rotina industrial, estudos SENAI e projeto da IA de CNC",
+    "isDefault": true,
+    "createdAt": "2026-07-31T23:01:48.943Z",
+    "updatedAt": "2026-07-31T23:01:48.943Z"
+  },
+  {
+    "id": "board_ia_02",
+    "userId": "usr_demo_cnc_01",
+    "title": "Projeto IA Manutenção CNC",
+    "description": "Desenvolvimento do assistente inteligente para diagnóstico de máquinas CNC",
+    "isDefault": false,
+    "createdAt": "2026-07-31T23:01:48.943Z",
+    "updatedAt": "2026-07-31T23:01:48.944Z"
+  },
+  {
+    "id": "board_usr_1785539108439_wopb_01",
+    "userId": "usr_1785539108439_wopb",
+    "title": "Quadro Principal - Rotina & IA CNC",
+    "description": "Gerenciamento integrado da rotina industrial, estudos SENAI e projeto da IA de CNC",
+    "isDefault": true,
+    "createdAt": "2026-07-31T23:05:08.440Z",
+    "updatedAt": "2026-07-31T23:05:08.441Z"
+  }
+]
